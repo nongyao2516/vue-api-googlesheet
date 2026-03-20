@@ -1,0 +1,295 @@
+{
+  "name": "API Webhook-google sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "register",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b12a5ec0-bb76-4d5b-b1c8-960ee4a0e06a",
+      "name": "Webhook",
+      "webhookId": "88d133eb-a7e2-4617-891d-93a4493b22e0"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "142C-NoMeFZmKVhKyw1aUj-bxKyiiPmEiMbHTG9eG098",
+          "mode": "list",
+          "cachedResultName": "register-n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/142C-NoMeFZmKVhKyw1aUj-bxKyiiPmEiMbHTG9eG098/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1091392161,
+          "mode": "list",
+          "cachedResultName": "data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/142C-NoMeFZmKVhKyw1aUj-bxKyiiPmEiMbHTG9eG098/edit#gid=1091392161"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8d83492d-cbce-4a52-9787-0d8b25311cd4",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "JG62jShMcJPmI6Gn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f908d58-9a6e-4ea4-a6f1-6be973d6352d",
+              "name": "firstname",
+              "value": "={{ $json[\"ชื่อจริง\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "e89d8deb-ac7c-4f0f-9aa5-cb651ca664c4",
+              "name": "lastname",
+              "value": "={{ $json[\"นามสกุล\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "9b437ced-1875-4faf-8b2c-4f9db696b2f3",
+              "name": "email",
+              "value": "={{ $json[\"อีเมล\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "8faef495-a158-47c0-908f-54703cb86d8b",
+              "name": "telephone",
+              "value": "={{ $json[\"เบอร์โทรศัพท์\"] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "d6369d33-21fb-4172-b190-ccbbc33bf24e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "882c345c-614c-466e-8e0f-b390ac10d4f7",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "path": "data",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        240
+      ],
+      "id": "e3eaf2c6-3c42-4741-876c-64076e7c58ed",
+      "name": "Webhook1",
+      "webhookId": "f7575d4d-857c-4728-91e6-5153f9a545be"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IP95Krbj5S3qKUBrwF2fz1CilT0nUV8QOuBKaScg-Qw",
+          "mode": "list",
+          "cachedResultName": "ลงทะเบียน_week5",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IP95Krbj5S3qKUBrwF2fz1CilT0nUV8QOuBKaScg-Qw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 349813549,
+          "mode": "list",
+          "cachedResultName": "register",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IP95Krbj5S3qKUBrwF2fz1CilT0nUV8QOuBKaScg-Qw/edit#gid=349813549"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        240
+      ],
+      "id": "9e41d547-ec26-4b60-b301-99f601b55b8d",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "JG62jShMcJPmI6Gn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0db145b8-c62a-4b24-82ef-48751b0a235b",
+              "name": "tdate",
+              "value": "={{ $json[\"ประทับเวลา\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "4c41b3bb-edd6-46bf-9d8b-54bdec09923a",
+              "name": "id",
+              "value": "={{ $json[\"รหัสนักศึกษา\"] }}",
+              "type": "number"
+            },
+            {
+              "id": "42f368bd-68f2-44af-95d1-8360b874e7c4",
+              "name": "fullname",
+              "value": "={{ $json[\"ชื่อ - นามสกุล\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "7d45c158-6a05-4af8-9dbd-9af13f23c48b",
+              "name": "department",
+              "value": "={{ $json[\"คณะ\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        240
+      ],
+      "id": "4dad3543-15bc-40c2-9bbb-4fd500b55541",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        608,
+        240
+      ],
+      "id": "d40b2176-7204-489a-8757-b8cf94d3d5cd",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "05f0ffd9-93a4-42d4-b6e2-3cca06461084",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7459b5ffc1a2e48a8a1be756824ab128d5e34c9ac772e9cecaae17ef7ec6daad"
+  },
+  "id": "1XBqbmaOuf37e7k3",
+  "tags": []
+}
