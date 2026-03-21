@@ -27,7 +27,7 @@
 
         <!-- Table -->
         <div class="table-responsive" v-if="users.length">
-          <table class="table table-hover ">
+          <table class="table table-hover align-middle text-center">
             <thead class="table-primary">
               <tr>
                 <th>#</th>
@@ -37,11 +37,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(user, index) in users" :key="index">
+              <tr v-for="(item, index) in users" :key="index">
                 <td>{{ index + 1 }}</td>
-                <td>{{ user.id }}</td>
-                <td >{{ user.fullname }}</td>
-                <td>{{ user.department }}</td>
+                <td>{{ item.id }}</td>
+                <td>{{ item.fullname }}</td>
+                <td>{{ item.department }}</td>
               </tr>
             </tbody>
           </table>
