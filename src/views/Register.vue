@@ -36,8 +36,7 @@
                             </div>
 
 
-                            <div class="mb-3">
-                                <label class="form-label">คณะ *</label>
+                            <div class="mb-3">   
                                 <select class="form-select text-center" v-model="data.department" required>
                                     <option value="" disabled>-- เลือกคณะ --</option>
                                     <option value="บริหารธุรกิจ">บริหารธุรกิจ</option>
@@ -86,7 +85,7 @@ const submitForm = async () => {
     status.message = "";
 
     try {
-        const response = await fetch("http://localhost:5678/webhook/data", {
+        const response = await fetch("http://localhost:5678/webhook/register", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
